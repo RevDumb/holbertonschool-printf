@@ -1,0 +1,25 @@
+.TH _PRINTF 3
+.SH NAME
+_printf \- write formatted output to standard output
+.SH SYNOPSIS
+.nf
+#include "main.h"
+int _printf(const char *format, ...);
+.fi
+.SH DESCRIPTION
+.B _printf
+prints ordinary characters as they appear in the format string.
+.TP
+.B %c
+Print one character.
+.TP
+.B %s
+Print a string. A null string pointer prints (null).
+.TP
+.B %%
+Print one percent sign.
+.PP
+An unknown sequence such as %q is printed literally.
+.SH RETURN VALUE
+Returns the number of bytes written, or \-1 if the format is null,
+ends with an unmatched percent sign, or a write fails.
