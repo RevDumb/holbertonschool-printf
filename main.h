@@ -3,6 +3,7 @@
 
 int put_char(char c);
 int put_str(char *s);
+int put_int(int n);
 int _printf(const char *format, ...);
 
 #endif
