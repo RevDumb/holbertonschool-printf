@@ -106,7 +106,7 @@ int _printf(const char *format, ...)
                 /* read the next argument and print it */
                 n = put_str(va_arg(args, char *)); 
             }
-			else if (*format == 'i') /* check if its int */
+			else if (*format == 'i' || *format == 'd') /* check if its int */
 	    {
 		/* read the next argument and print it */
 		n = put_int(va_arg(args, int));
