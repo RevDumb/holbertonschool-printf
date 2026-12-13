@@ -35,30 +35,34 @@ int put_str(char *s)
  *
  * Return: number of characters printed
  */
-int put_int(int i)
+int put_int(int num)
 {
 	int count = 0;
+	unsigned int n;
 
-	if (i < 0)
+	if (num < 0)
 	{
-		write(1, "-", 1);
+		if (put_char('-') == -1)
+			return (-1);
 		count++;
-		if (i == -2147483648)
-		{
-			count += put_int(214748364);
-			write(1, "8", 1);
-			count++;
-			return (count);
-		}
-	i = -i;
+		n = -num;
 	}
-	if (i >= 10)
+	else
+		n = num;
+
+	if (n / 10)
 	{
-		count += put_int(i / 10);
-		write(1, &"0123456789"[i % 10], 1);
-		count++;
-		return (count);
+		int result = put_int(n / 10);
+
+		if (result == -1)
+			return (-1);
+		count += result;
 	}
+
+	if (put_char((n % 10) + '0') == -1)
+		return (-1);
+
+	return (count + 1);
 }
 
 
